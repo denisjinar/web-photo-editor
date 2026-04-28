@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Photo Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="editor-container">
+        <input type="checkbox" id="toggle-left" hidden>
+        <input type="checkbox" id="toggle-right" hidden>
+
+        <aside class="sidebar left-sidebar">
+            <h3>Tools</h3>
+            <div class="tools-list">
+                <button id="select-tool-btn" class="tool-btn" data-tooltip="Selection">⬚</button>
+                <button id="crop-tool-btn" class="tool-btn" data-tooltip="Crop">✂</button>
+                <button id="brush-tool-btn" class="tool-btn" data-tooltip="Brush">𓂃🖌</button>
+                <button id="eraser-tool-btn" class="tool-btn" data-tooltip="Eraser">✏</button>
+                <button id="text-tool-btn" class="tool-btn" data-tooltip="Text">Aa</button>
+                <button id="eye-dropper-btn" class="tool-btn" data-tooltip="Eyedropper">🖊</button>
+                <button id="fill-tool-btn" class="tool-btn" data-tooltip="Fill">⬙﹅</button>
+                <button id="undo-btn" class="tool-btn" data-tooltip="Undo">↩</button>
+                <button id="redo-btn" class="tool-btn" data-tooltip="Redo">↪</button>
+            </div>
+            
+            <button id="download-btn" class="download-btn">🡻</button>
+        </aside>
+
+        <main class="workspace">
+            <div id="brush-cursor"></div>
+            <div id="text-cursor"></div>
+            <div id="crop-box"></div>
+            <div id="select-box"></div>
+
+            <div id="brush-settings" class="popup-panel">
+                <h4>Brush Settings</h4>
+                <label for="brush-size">Size: <span id="size-val">20</span>px</label>
+                <input type="range" id="brush-size" min="1" max="150" value="20">
+                <label for="brush-opacity">Opacity: <span id="opacity-val">100</span>%</label>
+                <input type="range" id="brush-opacity" min="1" max="100" value="100">
+                <label>Brush Style:</label>
+                <div class="brush-types">
+                    <button class="type-btn active" data-type="hard">Hard</button>
+                    <button class="type-btn" data-type="soft">Soft</button>
+                </div>
+                <button id="close-brush-settings">Close</button>
+            </div>
+
+            <div id="text-settings" class="popup-panel">
+                <h4>Text Settings</h4>
+                <label for="text-size">Font Size: <span id="text-size-val">40</span>px</label>
+                <input type="range" id="text-size" min="10" max="200" value="40">
+                <button id="close-text-settings">Close</button>
+            </div>
+            
+            <label for="toggle-left" class="panel-toggle toggle-left-btn" title="Toggle Tools">☰</label>
+            <label for="toggle-right" class="panel-toggle toggle-right-btn" title="Toggle Layers">☰</label>
+            
+            <div id="upload-container">
+                <label for="image-upload" class="upload-btn">Upload an image</label>
+                <input type="file" id="image-upload" accept="image/*">
+            </div>
+
+            <canvas id="main-canvas"></canvas>
+        </main>
+
+        <aside class="sidebar right-sidebar">
+            <div class="panel">
+                <h3>Color</h3>
+                <div class="color-control">
+                    <input type="color" id="primary-color" value="#000000">
+                    <label for="primary-color">Color</label>
+                </div>
+            </div>
+
+            <div class="panel settings-panel">
+                <h3>Image Settings</h3>
+                <div class="setting-control">
+                    <label for="brightness">Brightness: <span id="bright-val">100</span>%</label>
+                    <input type="range" id="brightness" min="0" max="200" value="100">
+                </div>
+                <div class="setting-control">
+                    <label for="contrast">Contrast: <span id="contrast-val">100</span>%</label>
+                    <input type="range" id="contrast" min="0" max="200" value="100">
+                </div>
+                <div class="setting-control">
+                    <label for="saturation">Saturation: <span id="sat-val">100</span>%</label>
+                    <input type="range" id="saturation" min="0" max="200" value="100">
+                </div>
+                <div class="setting-control">
+                    <label for="blur">Blur: <span id="blur-val">0</span>px</label>
+                    <input type="range" id="blur" min="0" max="20" value="0">
+                </div>
+                <div class="setting-control">
+                    <label for="grayscale">Grayscale: <span id="gray-val">0</span>%</label>
+                    <input type="range" id="grayscale" min="0" max="100" value="0">
+                </div>
+                <button id="reset-filters" class="action-btn" style="margin-top: 15px; width: 100%;">↺ Reset Filters</button>
+            </div>
+        </aside>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
